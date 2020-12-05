@@ -9,10 +9,8 @@ class GameObject():
         self.value = value
         self.column = column
         self.possible_moves = []
-
     def move_piece(self, new_position):
         self.row, self.column = new_position
-
     def highlight_moves(self, window, board):
         for i in self.possible_moves:
             row_number, column_number = i # get row and column of position i in board
@@ -22,16 +20,13 @@ class GameObject():
             else: # none has no attrubrite to clour this stops this error 
                 if board[row_number][column_number].colour != self.colour:
                     square.config(bg='red') # highlight position i red
-
     def check_move(self, destination_square):
         for i in self.possible_moves: # goes through each possple move possition
             if i == destination_square: # if where we are moving to is an postion in possible moves
                 return True # say yes you can move
         #if we go through loop and none of the squares is our hopful next square
         return False # say no you can not mve there
-
     def find_validSquare(self, working_value):
-        # check if working row and column is in the board
         x,y = working_value
         if x >=0 and x <= 7 and y >= 0 and y <=7:
             return True
@@ -40,7 +35,6 @@ class GameObject():
         working_value = self.row, self.column
         moves = []
         while True:
-            ##find_validSquare(working_value) and working_value != None:
             working_value = ((working_value[0] + direction[0]), (working_value[1] + direction[1])) 
             if self.find_validSquare(working_value) == True:
                 if board[working_value[0]][working_value[1]] == None:
@@ -258,6 +252,3 @@ turn = 0
 onclick = 0
 square_clicked = (0, 0) 
 old_colour = 'white'
-
-#after each turn
-#check if piece in fake king moves 
